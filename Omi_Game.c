@@ -4,8 +4,8 @@
 
 struct cards
 {
-	int suit;
-	int rank;
+	int suit; //Clubs,Diamonds,Hearts,Spades
+	int rank; //7,8,9,10,J,Q,K,A
 }cards;
 
 int main (void)
@@ -25,9 +25,9 @@ int main (void)
 		}
 	}
 
-	srand(time(NULL));
+	srand(time(NULL)); //To ensure that the cards are arranged differently each time, rather than being set up in the same pattern during every execution
 
-	for (x=0;x<=31;x++)
+	for (x=0;x<=31;x++) //Shuffle
 	{
 		y=rand()%32;
 		card_t = card[x];
