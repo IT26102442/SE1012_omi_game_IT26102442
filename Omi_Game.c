@@ -12,16 +12,17 @@ int main (void)
 {
 	struct cards card[32];
 	struct cards card_t;
-	int x,y,i,j;
+	struct cards hand[4][8]; //The four players and the 8 cards they each receive
+	int x,y,s,r,c_slot,player;
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
 
-	for (i=0;i<4;i++)
+	for (s=0;s<4;s++)
 	{
-		for (j=0;j<8;j++)
+		for (r=0;r<8;r++)
 		{
-			card[i*8+j].suit = i;
-			card[i*8+j].rank = j;
+			card[s*8+r].suit = s;
+			card[s*8+r].rank = r;
 		}
 	}
 
@@ -35,9 +36,23 @@ int main (void)
 		card[y] = card_t;
 	}
 
-	for (x=0;x<=31;x++)
+	for (c_slot=0;c_slot<8;c_slot++) //Dealing 32 cards to the four players
 	{
-		printf("%2d: %s of %s\n", x+1, ranks[card[x].rank],suits[card[x].suit]);
+		for(player=0;player<4;player++)
+		{
+			hand[player][c_slot]=card[c_slot*4+player];
+		}
+	}
+
+	for(player=0;player<4;player++) //Displaying the 8 cards received by each player
+	{
+		printf("\n\t\t\t****** PLAYER %d ******\n",player+1);
+		printf("\n");
+		for(c_slot=0;c_slot<8;c_slot++)
+		{
+			printf("\t%d CARD IS --->   %s OF %s\n",c_slot+1,ranks[hand[player][c_slot].rank],suits[hand[player][c_slot].suit]);
+		}
+		printf("\n\n");
 	}
 	return 0;
 }
