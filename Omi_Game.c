@@ -13,7 +13,9 @@ int main (void)
 	struct cards card[32];
 	struct cards card_t;
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
-	int x,y,s,r,c_slot,player;
+
+	int x,y,s,r,c_slot,player,t_choice,t_suit;
+
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
 
@@ -54,6 +56,28 @@ int main (void)
 		}
 		printf("\n\n");
 	}
+	do //Selected the trump suit
+	{
+		printf("\n\t\t****** SELECT TRUMP SUIT ******\n\n");
+		printf("\t[1] --> CLUBS\n");
+		printf("\t[2] --> DISMONDS\n");
+		printf("\t[3] --> HEARTS\n");
+		printf("\t[4] --> SPADES\n\n");
+		printf("\tENTER THE CHOICE [1-4] : ");
+		scanf("%d",&t_choice);
+		printf("\n\n");
+
+		if (t_choice < 1 || t_choice > 4)//Identify the invalid choice
+		{
+			printf("\t\t>>>>> YOUR CHOICE IS INVALID !!! <<<<<\n\n\n");
+		}
+
+	}while (t_choice < 1 || t_choice > 4);//Print the trump suit
+
+	t_suit = t_choice - 1;
+	printf("\t\t---->>* SELECTED TRUPM SUIT IS : %s *<<----\n\n\n",suits[t_suit]);
+	
+
 	return 0;
 }
 
