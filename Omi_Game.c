@@ -46,7 +46,7 @@ int main (void)
 		}
 	}
 
-	for(player=0;player<4;player++) //Displaying the 8 cards received by each player
+	/*for(player=0;player<4;player++) //Displaying the 8 cards received by each player
 	{
 		printf("\n\t\t\t****** PLAYER %d ******\n",player+1);
 		printf("\n");
@@ -55,12 +55,13 @@ int main (void)
 			printf("\t%d CARD IS --->   %s OF %s\n",c_slot+1,ranks[hand[player][c_slot].rank],suits[hand[player][c_slot].suit]);
 		}
 		printf("\n\n");
-	}
+	{*/
+
 	do //Selected the trump suit
 	{
 		printf("\n\t\t****** SELECT TRUMP SUIT ******\n\n");
 		printf("\t[1] --> CLUBS\n");
-		printf("\t[2] --> DISMONDS\n");
+		printf("\t[2] --> DIAMONDS\n");
 		printf("\t[3] --> HEARTS\n");
 		printf("\t[4] --> SPADES\n\n");
 		printf("\tENTER THE CHOICE [1-4] : ");
@@ -75,7 +76,25 @@ int main (void)
 	}while (t_choice < 1 || t_choice > 4);//Print the trump suit
 
 	t_suit = t_choice - 1;
-	printf("\t\t---->>* SELECTED TRUPM SUIT IS : %s *<<----\n\n\n",suits[t_suit]);
+	printf("\t\t---->>* SELECTED TRUMP SUIT IS : %s *<<----\n\n\n",suits[t_suit]);
+
+	printf("\t\tTHIS IS YOUR CARDS \n\n"); //Display player 1 cards only
+	printf("\t**[THIS ROUND TRUMP SUIT IS : %s]**\n\n ",suits[t_suit]); //Display the trump suit in the round
+	
+
+	for (c_slot = 0; c_slot < 8; c_slot++) 
+	{
+		r = hand[0][c_slot].rank;
+		s = hand[0][c_slot].suit;
+
+		printf("\t%d. %s OF %s",c_slot + 1, ranks[r], suits[s]);
+
+		if (s == t_suit)//Highlight trump suit among the cards
+		{
+			printf(" <--- [TRUMP]");
+		}
+		printf("\n");
+	}
 	
 
 	return 0;
