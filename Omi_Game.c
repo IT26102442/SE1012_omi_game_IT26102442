@@ -13,11 +13,13 @@ int main (void)
 	struct cards card[32];
 	struct cards card_t;
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
+	struct cards table[4];  
 
-	int x,y,s,r,c_slot,player,t_choice,t_suit;
+	int x,y,s,r,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose;
 
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
+	int used[4][8]={0};
 
 	for (s=0;s<4;s++)
 	{
@@ -95,7 +97,16 @@ int main (void)
 		}
 		printf("\n");
 	}
-	
+	printf("\n\n");
+
+	printf("\t=> CHOOSE A CARD NUMBER TO PLAY [1-8]: ");//Give access to player for choosing a card to playing
+	scanf("%d",&c_choose);
+
+	used[0][c_choose-1]=1;
+	table[0] = hand[0][c_choose-1];
+	l_suit = table[0].suit;
+
+	printf("\n\n\t====* YOU CHOOSE: %s OF %s *====\n\n", ranks[table[0].rank], suits[table[0].suit]);
 
 	return 0;
 }
