@@ -15,7 +15,7 @@ int main (void)
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
 	struct cards table[4];  
 
-	int x,y,s,r,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose;
+	int x,y,s,r,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move;
 
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
@@ -99,14 +99,44 @@ int main (void)
 	}
 	printf("\n\n");
 
+
 	printf("\t=> CHOOSE A CARD NUMBER TO PLAY [1-8]: ");//Give access to player for choosing a card to playing
 	scanf("%d",&c_choose);
 
-	used[0][c_choose-1]=1;
-	table[0] = hand[0][c_choose-1];
-	l_suit = table[0].suit;
+	has_l_suit = 0;//Checking whether the card 'player 1' selected is valid for use in the current round
 
-	printf("\n\n\t====* YOU CHOOSE: %s OF %s *====\n\n", ranks[table[0].rank], suits[table[0].suit]);
+	if (l_suit != -1)
+	{
+		for (c_slot=0; c_slot<8; c_slot++)
+		{
+			if (used[0][c_slot] == 0 && hand[0][c_slot].suit == l_suit)
+			{
+				has_l_suit = 1;
+				break;
+			}
+		}
+	}
+
+	if (c_choose < 1 || c_choose > 8 || used[0][c_choose -1] == 1)
+	{
+		printf("\n\n\t\t :) INVALID OR ALREADY PLAYED CARD !!!\n\n");
+	}
+	else if (has_l_suit == 1 && hand[0][c_choose-1].suit != l_suit)
+	{
+		printf("\n\tYOU HAVE A %s CARD! YOU MUST USE THE LEAD SUIT (%s).",suits[l_suit], suits[l_suit]);
+	}
+	else
+	{
+		
+		used[0][c_choose-1]=1;
+		table[0] = hand[0][c_choose-1];
+		if (l_suit == -1)
+		{
+			l_suit = table[0].suit;
+		}
+
+			printf("\n\n\t====* YOU CHOOSE: %s OF %s *====\n\n", ranks[table[0].rank], suits[table[0].suit]);
+		}
 
 	return 0;
 }
