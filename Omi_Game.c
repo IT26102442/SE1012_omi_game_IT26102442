@@ -15,7 +15,7 @@ int main (void)
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
 	struct cards table[4];  
 
-	int x,y,s,r,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move;
+	int x,y,s,r,p,c,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move,p_turn,b_choosen;
 
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
@@ -98,14 +98,22 @@ int main (void)
 		printf("\n");
 	}
 	printf("\n\n");
-
-
+	
+	for(p_turn = 0; p_turn < 4; p_turn++)
+	{
+		p = (l_player + p_turn) % 4;
+		if (p  == 0)
+		{
+			v_move = 0;
+	
+	do
+	{
 	printf("\t=> CHOOSE A CARD NUMBER TO PLAY [1-8]: ");//Give access to player for choosing a card to playing
 	scanf("%d",&c_choose);
 
 	has_l_suit = 0;//Checking whether the card 'player 1' selected is valid for use in the current round
 
-	if (l_suit != -1)
+	if (l_suit =  -1)
 	{
 		for (c_slot=0; c_slot<8; c_slot++)
 		{
@@ -136,8 +144,52 @@ int main (void)
 		}
 
 			printf("\n\n\t====* YOU CHOOSE: %s OF %s *====\n\n", ranks[table[0].rank], suits[table[0].suit]);
-		}
 
+			v_move = 1;
+	}
+		}while (v_move == 0);
+
+		}
+		else //Display the Other 3 players cards 
+        {
+            	b_choosen = -1;
+
+            if (l_suit != -1)
+            {
+                for (c = 0; c < 8; c++)
+                {
+                    if (used[p][c] == 0 && hand[p][c].suit == l_suit)
+                    {
+                        b_choosen = c;
+                        break;
+                    }
+                }
+            }
+
+            if (b_choosen == -1)
+            {
+                for (c = 0; c < 8; c++)
+                {
+                    if (used[p][c] == 0)
+                    {
+                        b_choosen = c;
+                        break;
+                    }
+                }
+            }
+
+            if (b_choosen != -1)
+            {
+                used[p][b_choosen] = 1;
+                table[p] = hand[p][b_choosen];
+                if (l_suit == -1)
+                {
+                    l_suit = table[p].suit;
+                }
+                printf("\t==> PLAYER %d PLAYS: %s OF %s\n",p + 1, ranks[table[p].rank], suits[table[p].suit]);
+            }
+        }
+	}
 	return 0;
 }
 
