@@ -15,10 +15,10 @@ int main (void)
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
 	struct cards table[4];  
 
-	int x,y,s,r,p,c,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move,p_turn,b_choosen;
+	int x,y,s,r,p,c,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move,p_turn,b_choosen,win_player,best_rank,t_played;
 
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
-	char ranks[8][3]={"7","8","9","10","J","K","Q","A"};
+	char ranks[8][3]={"7","8","9","10","J","Q","K","A"};
 	int used[4][8]={0};
 
 	for (s=0;s<4;s++)
@@ -190,6 +190,46 @@ int main (void)
             }
         }
 	}
+	//Deside the winner of trick 
+	win_player = -1;
+	best_rank = -1;
+	t_played = 0;
+
+	for (p = 0; p < 4; p++)
+	{
+		if(table[p].suit == t_suit)
+		{
+			t_played = 1;
+			if (table[p].rank > best_rank)
+			{
+				best_rank = table[p].rank;
+				win_player = p;
+			}
+		}
+	}
+
+	if (!t_played)
+	{
+		for (p = 0; p < 4; p++)
+		{
+			if (table[p].suit == l_suit)
+			{
+				if (table[p].rank > best_rank)
+				{
+					best_rank = table[p].rank;
+					win_player = p;
+				}
+			}
+		}
+	}
+
+	if (win_player != -1)
+	{
+		printf ("\n\n\t\t**********==> PLAYER %d WINS THIS TRICK <==**********\n\n",win_player + 1);
+		l_player = win_player;
+	}
+	l_suit = -1;
+
 	return 0;
 }
 
