@@ -15,12 +15,12 @@ int main (void)
 	struct cards hand[4][8]; //The four players and the 8 cards they each receive
 	struct cards table[4];  
 
-	int x,y,s,r,p,c,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move,p_turn,b_choosen,win_player,best_rank,t_played,round;
+	int x,y,s,r,p,c,i,c_slot,player,t_choice,t_suit,l_player,l_suit,c_choose,has_l_suit,v_move,p_turn,b_choosen,win_player,best_rank,t_played,round,max_tricks,overall_winner;
 
 	char suits[4][10]={"CLUBS","DIAMONDS","HEARTS","SPADES"};
 	char ranks[8][3]={"7","8","9","10","J","Q","K","A"};
 	int used[4][8]={0};
-
+	int won_tricks[4]={0};
 	for (s=0;s<4;s++)
 	{
 		for (r=0;r<8;r++)
@@ -199,7 +199,7 @@ int main (void)
 	win_player = -1;
 	best_rank = -1;
 	t_played = 0;
-
+	
 	for (p = 0; p < 4; p++)
 	{
 		if(table[p].suit == t_suit)
@@ -231,11 +231,28 @@ int main (void)
 	if (win_player != -1)
 	{
 		printf ("\n\n\t\t**********==> PLAYER %d WINS THIS ROUND <==**********\n\n",win_player + 1);
+		won_tricks[win_player]++;
 		l_player = win_player;
 	}
 	l_suit = -1;
 	}
 
+	max_tricks = -1;//Deside the final winner of the OMI Game
+	overall_winner = 0;
+
+	printf("\n\n\t\t\tGAME OVER\n\n");
+	for(i=0; i < 4; i++)
+	{
+		printf("\t\tPLAYER %d : %d TRICKS WON\n",i + 1,won_tricks[i]);
+		if(won_tricks[i] > max_tricks)
+		{
+			max_tricks = won_tricks[i];
+			overall_winner = i;
+		}
+	}
+
+	printf("\n\n\t\t\t>>>>>>>> OVERALL WINNER: PLAYER %d (WITH %d TRICKS) <<<<<<<<\n\n",overall_winner +1,max_tricks);
+	printf("\t*****====================================================================================*****\n\n");
 	return 0;
 }
 
